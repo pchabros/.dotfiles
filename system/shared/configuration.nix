@@ -73,14 +73,15 @@
     ];
     shell = pkgs.zsh;
     packages = with pkgs; [
-      _1password-gui
       _1password-cli
+      _1password-gui
       clamav
       discord
       fd
       grim
       hyprcursor
       hyprpaper
+      jq
       libreoffice
       marp-cli
       nautilus

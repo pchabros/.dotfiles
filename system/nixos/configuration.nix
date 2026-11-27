@@ -8,8 +8,10 @@
 }: {
   users.users.pawel_chabros.packages = with pkgs; [
     age
+    awscli2
     claude-code
     firefox
+    kubectl
     microsoft-edge
     slack
     teams-for-linux
