@@ -349,6 +349,7 @@ in {
       alejandra
       cornelis
       cppcheck
+      deadnix
       delve
       docker-compose-language-service
       dockerfile-language-server
@@ -372,7 +373,7 @@ in {
       luajitPackages.jsregexp
       nginx-config-formatter
       nginx-language-server
-      nil
+      nixd
       nixfmt
       bash-language-server
       eslint

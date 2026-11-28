@@ -109,19 +109,35 @@ local configs = {
     settings = { Lua = {} }
   },
   nginx_language_server = {},
-  nil_ls = {
-    settings = {
-      ['nil'] = {
+  nixd = {
+    -- seeded so `before_init` can mutate the same table the client captured at create time
+    settings = { nixd = {} },
+    before_init = function(_, config)
+      local dotfiles = vim.env.HOME .. "/.dotfiles"
+      local root = config.root_dir or dotfiles
+      local options = {}
+
+      if vim.fs.normalize(root) == dotfiles then
+        local host = '(builtins.getFlake "' .. dotfiles .. '").nixosConfigurations.' .. vim.fn.hostname()
+        options.nixos = { expr = host .. ".options" }
+        options["home-manager"] = { expr = host .. ".options.home-manager.users.type.getSubOptions []" }
+      else
+        local flake = root .. "/flake.nix"
+        local src = vim.fn.filereadable(flake) == 1 and table.concat(vim.fn.readfile(flake), "\n") or ""
+        if src:find("flake%-parts") then
+          -- needs `debug = true` in the project's mkFlake module
+          local debug = '(builtins.getFlake "' .. root .. '").debug'
+          options["flake-parts"] = { expr = debug .. ".options" }
+          options["flake-parts-perSystem"] = { expr = debug .. ".options.perSystem.type.getSubOptions []" }
+        end
+      end
+
+      config.settings.nixd = {
+        nixpkgs = { expr = 'import (builtins.getFlake "' .. dotfiles .. '").inputs.nixpkgs { }' },
         formatting = { command = { "alejandra" } },
-        nix = {
-          maxMemoryMB = 8192,
-          flake = {
-            autoArchive = true,
-            autoEvalInputs = true,
-          }
-        }
-      },
-    },
+        options = options,
+      }
+    end,
   },
   nushell = {},
   postgres_lsp = {},

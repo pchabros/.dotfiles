@@ -20,6 +20,9 @@ bindkey -a \; vi-forward-char
 
 bindkey '^ ' autosuggest-accept
 
+# Prezto turns this on; `#` as a glob operator breaks `nix run nixpkgs#foo`
+unsetopt EXTENDED_GLOB
+
 # Push the current directory visited on to the stack.
 setopt AUTO_PUSHD
 # Do not store duplicate directories in the stack
