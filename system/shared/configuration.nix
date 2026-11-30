@@ -85,6 +85,7 @@
       libreoffice
       marp-cli
       nautilus
+      nix-tree
       pavucontrol
       playerctl
       ripgrep
