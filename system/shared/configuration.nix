@@ -85,6 +85,7 @@
       libreoffice
       marp-cli
       nautilus
+      nix-diff
       nix-tree
       pavucontrol
       playerctl
