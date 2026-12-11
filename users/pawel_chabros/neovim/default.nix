@@ -6,26 +6,6 @@
   vimPlugins =
     pkgs.vimPlugins
     // {
-      mini-indentscope = pkgs.vimUtils.buildVimPlugin {
-        name = "mini-indentscope";
-        src = inputs.mini-indentscope;
-      };
-      mini-bufremove = pkgs.vimUtils.buildVimPlugin {
-        name = "mini-bufremove";
-        src = inputs.mini-bufremove;
-      };
-      cutlass = pkgs.vimUtils.buildVimPlugin {
-        name = "cutlass";
-        src = inputs.cutlass;
-      };
-      csvview = pkgs.vimUtils.buildVimPlugin {
-        name = "csvview";
-        src = inputs.csvview;
-      };
-      yaml-companion-nvim = pkgs.vimUtils.buildVimPlugin {
-        name = "yaml-companion-nvim";
-        src = inputs.yaml-companion-nvim;
-      };
       vsrocq-nvim = pkgs.vimUtils.buildVimPlugin {
         name = "vsrocq-nvim";
         src = inputs.vsrocq-nvim;
@@ -137,7 +117,7 @@ in {
         '';
       }
       {
-        plugin = cutlass;
+        plugin = cutlass-nvim;
         type = "lua";
         config = ''
           require("cutlass").setup({ cut_key = "z" })
@@ -151,7 +131,7 @@ in {
         '';
       }
       {
-        plugin = csvview;
+        plugin = csvview-nvim;
         type = "lua";
         config = ''
           ${builtins.readFile ./config/plugins/csvview.lua}
@@ -354,6 +334,7 @@ in {
       docker-compose-language-service
       dockerfile-language-server
       emmet-ls
+      clang-tools
       gcc
       gdb
       gitlab-ci-ls

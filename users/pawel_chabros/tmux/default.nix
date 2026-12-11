@@ -1,13 +1,9 @@
-{
-  pkgs,
-  sessionx,
-  ...
-}: {
+{pkgs, ...}: {
   programs = {
     tmux = {
       enable = true;
       terminal = "xterm-256color";
-      plugins = with pkgs.tmuxPlugins; [copycat extrakto sessionx resurrect];
+      plugins = with pkgs.tmuxPlugins; [copycat extrakto tmux-sessionx resurrect];
     };
   };
   xdg.configFile = {

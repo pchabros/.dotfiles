@@ -7,6 +7,7 @@ local code_actions = require("null-ls").builtins.code_actions
 local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
 
 null_ls.setup({
+  temp_dir = "/tmp",
   sources = {
     code_actions.refactoring,
     code_actions.statix,

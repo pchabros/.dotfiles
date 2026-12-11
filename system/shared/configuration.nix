@@ -79,6 +79,7 @@
       claude-code
       discord
       fd
+      flake-du
       grim
       hyprcursor
       hyprpaper
