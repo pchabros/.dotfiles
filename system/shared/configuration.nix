@@ -76,6 +76,7 @@
       _1password-cli
       _1password-gui
       clamav
+      claude-code
       discord
       fd
       grim
@@ -213,12 +214,22 @@
     ];
   };
 
+  documentation = {
+    dev.enable = true;
+    man.cache.enable = true;
+  };
+
   environment = {
     localBinInPath = true;
     sessionVariables = {
       WLR_NO_HARDWARE_CURSORS = "1";
     };
-    systemPackages = with pkgs; [wget udiskie];
+    systemPackages = with pkgs; [
+      man-pages
+      man-pages-posix
+      wget
+      udiskie
+    ];
     pathsToLink = ["/share/zsh"];
   };
 

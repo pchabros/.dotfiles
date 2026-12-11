@@ -24,11 +24,6 @@
 
   boot.extraModprobeConfig = "options btusb enable_autosuspend=n";
 
-  documentation = {
-    dev.enable = true;
-    man.cache.enable = true;
-  };
-
   programs.globalprotect-openconnect.enable = true;
 
   services = {
@@ -49,11 +44,7 @@
   };
 
   environment = {
-    systemPackages = with pkgs; [
-      agenix.packages.${system}.default
-      man-pages
-      man-pages-posix
-    ];
+    systemPackages = [agenix.packages.${system}.default];
     etc."kolide-k2/secret" = {
       mode = "0600";
       source = config.age.secrets.kolide.path;
