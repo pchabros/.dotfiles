@@ -34,11 +34,5 @@
     homeDirectory = "/home/pawel_chabros";
     stateVersion = "23.11";
   };
-  programs = {
-    home-manager.enable = true;
-    direnv = {
-      enable = true;
-      nix-direnv.enable = true;
-    };
-  };
+  programs.home-manager.enable = true;
 }

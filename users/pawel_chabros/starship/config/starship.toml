@@ -13,4 +13,4 @@ truncation_length = 18
 truncation_symbol = ''
 
 [nix_shell]
-format = '[$symbol$state( \($name\))]($style) '
+format = '[$symbol$state]($style) '
