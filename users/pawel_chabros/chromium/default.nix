@@ -1,4 +1,4 @@
-{
+{pkgs, ...}: {
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
@@ -12,6 +12,7 @@
 
   programs.chromium = {
     enable = true;
+    package = pkgs.chromium.override {enableWideVine = true;};
     extensions = [
       {id = "ienfalfjdbdpebioblfackkekamfmbnh";}
       {id = "lmhkpmbekcpmknklioeibfkpmmfibljd";}
