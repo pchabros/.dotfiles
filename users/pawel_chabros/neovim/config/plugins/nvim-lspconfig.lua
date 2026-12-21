@@ -146,6 +146,12 @@ local configs = {
       pyright = {
         disableOrganizeImports = true,
       },
+      python = {
+        analysis = {
+          -- lets the otter preamble for NixOS test scripts resolve `test_driver`
+          extraPaths = { vim.g.nixos_test_driver_src },
+        },
+      },
     },
   },
   pyls = {

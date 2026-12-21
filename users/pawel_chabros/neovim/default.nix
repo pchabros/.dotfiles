@@ -219,7 +219,15 @@ in {
         plugin = nvim-lspconfig;
         type = "lua";
         config = ''
+          vim.g.nixos_test_driver_src = "${pkgs.path}/nixos/lib/test-driver/src"
           ${builtins.readFile ./config/plugins/nvim-lspconfig.lua}
+        '';
+      }
+      {
+        plugin = otter-nvim;
+        type = "lua";
+        config = ''
+          ${builtins.readFile ./config/plugins/otter-nvim.lua}
         '';
       }
       {
