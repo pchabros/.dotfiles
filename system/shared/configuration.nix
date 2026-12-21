@@ -6,11 +6,19 @@
   ...
 }: {
   nix = {
-    package = pkgs.nixVersions.stable;
-    extraOptions = ''
-      experimental-features = nix-command flakes pipe-operators
-      trusted-users = root ${username}
-    '';
+    settings = {
+      auto-allocate-uids = true;
+      extra-system-features = ["uid-range" "devnet"];
+      experimental-features = [
+        "auto-allocate-uids"
+        "cgroups"
+        "nix-command"
+        "flakes"
+        "pipe-operators"
+      ];
+      trusted-users = ["root" username];
+      extra-sandbox-paths = ["/dev/net"];
+    };
     gc = {
       automatic = true;
       randomizedDelaySec = "14m";
