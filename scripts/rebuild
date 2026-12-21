@@ -1,5 +1,5 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 pushd ~/.dotfiles || exit
-sudo nixos-rebuild switch --flake ".#$(hostname)"
+sudo nixos-rebuild switch --flake .
 popd || exit
