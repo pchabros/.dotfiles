@@ -355,7 +355,7 @@ in {
       haskell-language-server
       haskellPackages.hoogle
       haskellPackages.fast-tags
-      haskellPackages.haskell-debug-adapter
+      # haskellPackages.haskell-debug-adapter # TODO: broken upstream after updating to 26.11
       haskellPackages.ghci-dap
       helm-ls
       kube-linter
