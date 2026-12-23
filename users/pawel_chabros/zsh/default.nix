@@ -32,7 +32,24 @@
           dotExpansion = true;
         };
       };
-      plugins = [
+      plugins = let
+        omz = "${pkgs.oh-my-zsh}/share/oh-my-zsh";
+      in [
+        {
+          name = "omz-lib-git";
+          src = "${omz}/lib";
+          file = "git.zsh";
+        }
+        {
+          name = "omz-git";
+          src = "${omz}/plugins/git";
+          file = "git.plugin.zsh";
+        }
+        {
+          name = "omz-tmux";
+          src = "${omz}/plugins/tmux";
+          file = "tmux.plugin.zsh";
+        }
         {
           name = "zsh-nix-shell";
           file = "nix-shell.plugin.zsh";
@@ -44,25 +61,6 @@
           };
         }
       ];
-      # TODO: add `https://github.com/donnemartin/gitsome`
-      zplug = {
-        enable = true;
-        plugins = [
-          {
-            name = "plugins/git";
-            tags = ["from:oh-my-zsh"];
-          }
-          {
-            name = "plugins/completion";
-            tags = ["from:oh-my-zsh"];
-          }
-          {
-            name = "plugins/tmux";
-            tags = ["from:oh-my-zsh"];
-          }
-          {name = "stedolan/jq";}
-        ];
-      };
     };
   };
   xdg.configFile = {"zsh/aliases".text = builtins.readFile ./config/aliases;};
